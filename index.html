@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>PIET — The Clicking Empire</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#101014;--panel:#19191f;--panel2:#202027;--border:rgba(255,255,255,.075);--text:#f5f4f2;--muted:#92929e;--accent:#c3a0ff;--green:#83d6ae}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(132,91,197,.16),transparent 55%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}button{font:inherit}
+header{height:76px;padding:0 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:rgba(16,16,20,.8);backdrop-filter:blur(20px);position:sticky;top:0;z-index:20}
+.logo{font:800 25px 'Space Grotesk';letter-spacing:5px}.logo span{color:var(--accent)}.header-right{display:flex;align-items:center;gap:12px}.status{font-size:11px;color:var(--green);letter-spacing:1px}.icon-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:9px 13px;border-radius:9px;cursor:pointer}
+main{max-width:1450px;margin:auto;padding:35px 4%}.top-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px 20px}.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}.stat-value{font:700 25px 'Space Grotesk';margin-top:7px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px}.game-panel,.shop-panel{background:rgba(25,25,31,.92);border:1px solid var(--border);border-radius:18px;min-width:0}.game-panel{min-height:570px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.game-panel:before{content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(161,117,226,.13),transparent 70%);pointer-events:none}
+.eyebrow{color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;position:relative}.balance{font:700 clamp(38px,6vw,65px) 'Space Grotesk';margin:15px 0 4px;text-align:center;position:relative}.balance-label{font-size:13px;color:var(--muted);position:relative}.click-area{width:100%;display:flex;justify-content:center;align-items:center;margin:45px 0 30px;position:relative}
+.piet-button{width:min(270px,65vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(202,174,255,.3);background:radial-gradient(circle at 35% 25%,#39304b,#201c2b 55%,#17151d);box-shadow:0 0 0 10px rgba(185,147,255,.035),0 0 0 20px rgba(185,147,255,.025),0 15px 55px rgba(0,0,0,.4),inset 0 0 45px rgba(177,130,255,.09);color:white;font:800 clamp(43px,8vw,66px) 'Space Grotesk';letter-spacing:7px;cursor:pointer;position:relative;z-index:2;transition:transform .12s,box-shadow .2s;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.piet-button:hover{box-shadow:0 0 0 12px rgba(185,147,255,.06),0 0 60px rgba(166,117,255,.2),inset 0 0 45px rgba(177,130,255,.16);transform:scale(1.035)}.piet-button:active{transform:scale(.93)}.piet-button.pulse{animation:pulse .35s ease}@keyframes pulse{0%{transform:scale(1)}45%{transform:scale(.92)}100%{transform:scale(1)}}
+.click-hint{color:var(--muted);font-size:12px;letter-spacing:1px;position:relative}.click-power{color:var(--accent);font-weight:700;margin-top:10px;position:relative}.floating{position:absolute;z-index:5;color:#d7c1ff;font:700 22px 'Space Grotesk';pointer-events:none;animation:floatUp .85s ease-out forwards}@keyframes floatUp{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-100px) scale(1.3)}}
+.shop-panel{padding:23px}.shop-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.shop-title{font:700 21px 'Space Grotesk'}.shop-subtitle{color:var(--muted);font-size:11px;margin-top:4px}.shop-count{background:var(--panel2);color:var(--accent);padding:7px 11px;border-radius:8px;font-size:12px}.section-title{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin:20px 0 10px}.upgrades{display:flex;flex-direction:column;gap:9px}
+.upgrade{display:flex;align-items:center;gap:12px;padding:13px;background:var(--panel2);border:1px solid var(--border);border-radius:11px;cursor:pointer;transition:.2s;width:100%;color:var(--text);text-align:left}.upgrade:hover:not(:disabled){border-color:rgba(195,160,255,.5);background:#282430;transform:translateY(-2px)}.upgrade:disabled{opacity:.43;cursor:not-allowed}.upgrade-symbol{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;background:#332b40;color:var(--accent);border-radius:10px;font:700 17px 'Space Grotesk'}.upgrade-info{flex:1;min-width:0}.upgrade-name{font-size:13px;font-weight:700}.upgrade-description{color:var(--muted);font-size:10px;margin-top:4px}.upgrade-cost{color:var(--accent);font:700 12px 'Space Grotesk';white-space:nowrap}.owned{color:var(--muted);font-size:10px;margin-top:5px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.info-panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px}.info-title{font:700 17px 'Space Grotesk';margin-bottom:16px}.progress-bg{height:7px;background:#303039;border-radius:10px;overflow:hidden;margin-top:12px}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#9771d6,#d0aaff);border-radius:10px;transition:width .3s}.achievement{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}.achievement:last-child{border:0}.achievement small{color:var(--muted);display:block;margin-top:4px}.locked{opacity:.35}.achievement-check{color:var(--green);font-size:11px}
+.prestige-panel{margin-top:20px;background:linear-gradient(120deg,#241c31,#191920);border:1px solid rgba(195,160,255,.2);border-radius:15px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:15px}.prestige-panel h3{font:700 17px 'Space Grotesk';margin:0 0 7px}.prestige-panel p{color:var(--muted);font-size:11px;margin:0;line-height:1.6}.primary-btn{border:0;border-radius:9px;padding:12px 17px;background:var(--accent);color:#17121e;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap}.primary-btn:hover:not(:disabled){background:#d8c0ff;transform:translateY(-2px)}.primary-btn:disabled{opacity:.3;cursor:not-allowed}
+footer{padding:30px 10px;text-align:center;color:#666672;font-size:10px;letter-spacing:2px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#292330;border:1px solid rgba(195,160,255,.3);padding:13px 20px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:100;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.game-panel{min-height:480px}}@media(max-width:550px){header{height:65px;padding:0 17px}.logo{font-size:21px}.main{padding:20px 13px}main{padding:20px 13px}.top-stats{gap:7px}.stat-card{padding:12px 9px}.stat-label{font-size:9px;letter-spacing:.5px}.stat-value{font-size:18px}.game-panel{padding:22px 12px;min-height:440px}.click-area{margin:40px 0 25px}.shop-panel{padding:16px}.bottom-grid{grid-template-columns:1fr}.prestige-panel{align-items:flex-start;flex-direction:column}.prestige-panel button{width:100%}.upgrade{padding:11px 9px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PIET<span>.</span></div>
+  <div class="header-right">
+    <div class="status">● SYSTEM ONLINE</div>
+    <button class="icon-btn" id="soundBtn" onclick="toggleSound()">Sound: OFF</button>
+    <button class="icon-btn" onclick="resetGame()">Reset</button>
+  </div>
+</header>
+<main>
+  <div class="top-stats">
+    <div class="stat-card"><div class="stat-label">Total PIET</div><div class="stat-value" id="totalStat">0</div></div>
+    <div class="stat-card"><div class="stat-label">Pro Sekunde</div><div class="stat-value" id="ppsStat">0</div></div>
+    <div class="stat-card"><div class="stat-label">Prestige Level</div><div class="stat-value" id="prestigeStat">0</div></div>
+  </div>
+  <div class="game-layout">
+    <section class="game-panel" id="gamePanel">
+      <div class="eyebrow">YOUR PERSONAL EMPIRE</div>
+      <div class="balance" id="balance">0</div>
+      <div class="balance-label">PIET POINTS</div>
+      <div class="click-area" id="clickArea"><button class="piet-button" id="pietButton" aria-label="PIET sammeln">PIET</button></div>
+      <div class="click-hint">CLICK TO GENERATE PIET</div>
+      <div class="click-power" id="clickPower">+1 PIET PER CLICK</div>
+    </section>
+    <section class="shop-panel">
+      <div class="shop-header"><div><div class="shop-title">Upgrade Center</div><div class="shop-subtitle">Build your PIET empire.</div></div><div class="shop-count" id="shopCount">0 OWNED</div></div>
+      <div class="section-title">Production upgrades</div>
+      <div class="upgrades" id="upgrades"></div>
+    </section>
+  </div>
+  <div class="bottom-grid">
+    <section class="info-panel"><div class="info-title">Achievements</div><div id="achievements"></div><div class="progress-bg"><div class="progress-fill" id="achievementProgress"></div></div><div class="shop-subtitle" id="achievementCount" style="margin-top:9px">0 / 6 unlocked</div></section>
+    <section class="info-panel">
+      <div class="info-title">Your Statistics</div>
+      <div class="achievement"><span>Total clicks</span><strong id="clickStat">0</strong></div>
+      <div class="achievement"><span>Total earned</span><strong id="earnedStat">0</strong></div>
+      <div class="achievement"><span>Upgrades owned</span><strong id="ownedStat">0</strong></div>
+      <div class="achievement"><span>Playtime</span><strong id="timeStat">0m</strong></div>
+      <div class="achievement"><span>Best production</span><strong id="bestStat">0/s</strong></div>
+    </section>
+  </div>
+  <section class="prestige-panel">
+    <div><h3>PIET Ascension</h3><p>Start a new empire and earn permanent production bonuses.<br>You need 100,000 lifetime PIET to ascend.</p><p style="color:var(--accent);margin-top:9px" id="prestigeBonus">Current bonus: +0%</p></div>
+    <button class="primary-btn" id="prestigeBtn" onclick="prestige()" disabled>ASCEND</button>
+  </section>
+</main>
+<footer>PIET EMPIRE — BUILD YOUR LEGACY</footer>
+<div class="toast" id="toast"></div>
+<script>
+const defaultState={points:0,totalEarned:0,clicks:0,lifetime:0,upgrades:[0,0,0,0,0,0],prestige:0,playtime:0,bestPps:0,achievements:[],lastSave:Date.now()};
+let state={...defaultState},soundOn=false,audioContext=null,toastTimer,lastFrame=Date.now(),lastRender=0;
+const upgradeData=[
+{name:"Piet Cursor",desc:"Automatisiert kleine PIET-Klicks.",base:15,pps:.1,symbol:"C"},
+{name:"Piet Helfer",desc:"Ein Helfer produziert PIET für dich.",base:100,pps:1,symbol:"H"},
+{name:"Piet Farm",desc:"Eine ganze Farm voller PIET.",base:750,pps:8,symbol:"F"},
+{name:"Piet Factory",desc:"Industrielle PIET-Produktion.",base:6000,pps:45,symbol:"I"},
+{name:"Piet Corporation",desc:"Ein Unternehmen mit enormer Leistung.",base:50000,pps:260,symbol:"P"},
+{name:"Piet Universe",desc:"Die ultimative PIET-Produktionsmaschine.",base:500000,pps:1800,symbol:"U"}];
+const achievementsData=[
+{id:"first",name:"First Contact",desc:"Deinen ersten PIET sammeln.",check:()=>state.clicks>=1},
+{id:"hundred",name:"Getting Started",desc:"100 PIET insgesamt verdienen.",check:()=>state.lifetime>=100},
+{id:"thousand",name:"Dedicated",desc:"1.000 PIET insgesamt verdienen.",check:()=>state.lifetime>=1000},
+{id:"clicks",name:"Click Master",desc:"500 Mal klicken.",check:()=>state.clicks>=500},
+{id:"builder",name:"Empire Builder",desc:"20 Upgrades besitzen.",check:()=>state.upgrades.reduce((a,b)=>a+b,0)>=20},
+{id:"million",name:"Millionaire",desc:"1 Million PIET verdienen.",check:()=>state.lifetime>=1000000}];
+function format(n){if(!Number.isFinite(n))return"0";if(n<1000)return Math.floor(n).toLocaleString("de-DE");const u=["K","M","B","T","Qa","Qi","Sx","Sp"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(2)+u[i]}
+function getMultiplier(){return 1+state.prestige*.1}
+function getClickPower(){return(1+state.upgrades.reduce((s,c,i)=>s+c*(i+1),0))*getMultiplier()}
+function getPps(){return upgradeData.reduce((s,item,i)=>s+item.pps*state.upgrades[i],0)*getMultiplier()}
+function getCost(i){return Math.floor(upgradeData[i].base*Math.pow(1.17,state.upgrades[i]))}
+function addPoints(a){state.points+=a;state.totalEarned+=a;state.lifetime+=a;state.bestPps=Math.max(state.bestPps,getPps())}
+function createFloating(amount){const area=document.getElementById("clickArea"),el=document.createElement("div");el.className="floating";el.textContent="+"+format(amount);const r=area.getBoundingClientRect();el.style.left=(r.width/2+(Math.random()-.5)*100)+"px";el.style.top=(r.height/2+(Math.random()-.5)*30)+"px";area.appendChild(el);setTimeout(()=>el.remove(),900)}
+function clickPiet(){const a=getClickPower();addPoints(a);state.clicks++;const b=document.getElementById("pietButton");b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse");createFloating(a);playClick();checkAchievements();render()}
+document.getElementById("pietButton").addEventListener("click",clickPiet);
+function buyUpgrade(i){const c=getCost(i);if(state.points<c)return;state.points-=c;state.upgrades[i]++;playClick();showToast(upgradeData[i].name+" gekauft!");render();checkAchievements()}
+function renderUpgrades(){const c=document.getElementById("upgrades");c.innerHTML="";upgradeData.forEach((item,i)=>{const cost=getCost(i),b=document.createElement("button");b.className="upgrade";b.disabled=state.points<cost;b.innerHTML=`<div class="upgrade-symbol">${item.symbol}</div><div class="upgrade-info"><div class="upgrade-name">${item.name}</div><div class="upgrade-description">${item.desc}</div><div class="owned">Owned: ${state.upgrades[i]} · +${format(item.pps)} / sec</div></div><div class="upgrade-cost">${format(cost)} P</div>`;b.addEventListener("click",()=>buyUpgrade(i));c.appendChild(b)});document.getElementById("shopCount").textContent=state.upgrades.reduce((a,b)=>a+b,0)+" OWNED"}
+function checkAchievements(){achievementsData.forEach(a=>{if(!state.achievements.includes(a.id)&&a.check()){state.achievements.push(a.id);showToast("Achievement unlocked: "+a.name)}})}
+function renderAchievements(){const c=document.getElementById("achievements");c.innerHTML="";achievementsData.forEach(a=>{const ok=state.achievements.includes(a.id),d=document.createElement("div");d.className="achievement"+(ok?"":" locked");d.innerHTML=`<div><strong>${a.name}</strong><small>${a.desc}</small></div><span class="achievement-check">${ok?"UNLOCKED":"LOCKED"}</span>`;c.appendChild(d)});document.getElementById("achievementProgress").style.width=(state.achievements.length/achievementsData.length*100)+"%";document.getElementById("achievementCount").textContent=state.achievements.length+" / "+achievementsData.length+" unlocked"}
+function render(){document.getElementById("balance").textContent=format(state.points);document.getElementById("totalStat").textContent=format(state.lifetime);document.getElementById("ppsStat").textContent=format(getPps());document.getElementById("prestigeStat").textContent=state.prestige;document.getElementById("clickPower").textContent="+"+format(getClickPower())+" PIET PER CLICK";document.getElementById("clickStat").textContent=format(state.clicks);document.getElementById("earnedStat").textContent=format(state.totalEarned);document.getElementById("ownedStat").textContent=state.upgrades.reduce((a,b)=>a+b,0);document.getElementById("timeStat").textContent=Math.floor(state.playtime/60)+"m";document.getElementById("bestStat").textContent=format(state.bestPps)+"/s";document.getElementById("prestigeBonus").textContent="Current bonus: +"+(state.prestige*10)+"%";document.getElementById("prestigeBtn").disabled=state.lifetime<100000;renderUpgrades();renderAchievements()}
+function gameLoop(){const now=Date.now(),delta=Math.min((now-lastFrame)/1000,1);lastFrame=now;const production=getPps()*delta;if(production>0)addPoints(production);state.playtime+=delta;checkAchievements();if(now-lastRender>150){render();lastRender=now}requestAnimationFrame(gameLoop)}
+function prestige(){if(state.lifetime<100000)return;if(!confirm("Willst du wirklich aufsteigen? Deine Punkte und Upgrades werden zurückgesetzt. Dein Prestige-Level und der dauerhafte Bonus bleiben erhalten."))return;state.prestige++;state.points=0;state.totalEarned=0;state.clicks=0;state.upgrades=[0,0,0,0,0,0];state.achievements=[];state.bestPps=0;showToast("PIET Ascension erfolgreich!");saveGame();render()}
+function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function saveGame(){state.lastSave=Date.now();try{localStorage.setItem("pietEmpireSave",JSON.stringify(state))}catch(e){console.warn("Save failed",e)}}
+function loadGame(){try{const s=JSON.parse(localStorage.getItem("pietEmpireSave"));if(!s||typeof s!=="object")return;["points","totalEarned","clicks","lifetime","prestige","playtime","bestPps"].forEach(k=>{if(Number.isFinite(s[k])&&s[k]>=0)state[k]=s[k]});if(Array.isArray(s.upgrades)&&s.upgrades.length===6)state.upgrades=s.upgrades.map(v=>Number.isSafeInteger(v)&&v>=0?Math.min(v,1000000):0);if(Array.isArray(s.achievements))state.achievements=achievementsData.filter(a=>s.achievements.includes(a.id)).map(a=>a.id);if(Number.isFinite(s.lastSave)){const away=Math.min(Math.max(0,(Date.now()-s.lastSave)/1000),28800),gain=getPps()*away*.5;if(gain>0){addPoints(gain);setTimeout(()=>showToast("Offline gesammelt: "+format(gain)+" PIET"),500)}}}catch(e){console.warn("Save could not be loaded",e)}}
+function resetGame(){if(!confirm("Wirklich deinen gesamten PIET-Spielstand löschen?"))return;localStorage.removeItem("pietEmpireSave");state={...defaultState,upgrades:[0,0,0,0,0,0],achievements:[]};render();showToast("Spielstand zurückgesetzt.")}
+function toggleSound(){soundOn=!soundOn;document.getElementById("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");if(soundOn)playClick()}
+function playClick(){if(!soundOn)return;try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==="suspended")audioContext.resume();const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="sine";o.frequency.setValueAtTime(420,audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(700,audioContext.currentTime+.07);g.gain.setValueAtTime(.07,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.09);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.1)}catch(e){}}
+loadGame();render();requestAnimationFrame(gameLoop);setInterval(saveGame,5000);window.addEventListener("beforeunload",saveGame);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveGame()});
+</script>
+</body>
+</html>
